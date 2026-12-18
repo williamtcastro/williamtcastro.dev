@@ -1,0 +1,50 @@
+---
+import Layout from "./Layout.astro";
+
+interface Props {
+  title: string;
+  updated: string;
+}
+
+const { title, updated } = Astro.props;
+---
+
+<Layout title={title}>
+  <main>
+    <h1>{title}</h1>
+    <p class="updated">Last updated: {updated}</p>
+    <slot />
+    <nav>
+      <a href="/">Home</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+    </nav>
+  </main>
+</Layout>
+
+<style>
+  main {
+    box-sizing: border-box;
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: 3rem 1.25rem;
+    color: white;
+    text-align: left;
+    line-height: 1.6;
+  }
+  h1 {
+    font-size: 2rem;
+    line-height: 1.2;
+  }
+  .updated {
+    color: #a3a8b4;
+  }
+  nav {
+    display: flex;
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+  }
+  a {
+    color: rgb(var(--accent-light));
+  }
+</style>
