@@ -1,54 +1,69 @@
-# Astro Starter Kit: Basics
+# williamtcastro.dev
 
-```
-npm create astro@latest -- --template basics
-```
+My personal site: a small dark bento grid with my links and email.
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/basics)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/astro/tree/latest/examples/basics)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/withastro/astro?devcontainer_path=.devcontainer/basics/devcontainer.json)
+**Live:** [williamtcastro.dev](https://williamtcastro.dev)
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Stack
 
-![just-the-basics](https://github.com/withastro/astro/assets/2244813/a0a5533c-a856-4198-8470-2d67b1d7c554)
+- [Astro](https://astro.build) 4, static output
+- Plain CSS, no UI framework
+- [Umami](https://umami.is) for analytics
 
-## 🚀 Project Structure
+## Run it locally
 
-Inside of your Astro project, you'll see the following folders and files:
+You need Node 24 and pnpm 9.
 
-```
-/
-├── public/
-│   └── favicon.svg
-├── src/
-│   ├── components/
-│   │   └── Card.astro
-│   ├── layouts/
-│   │   └── Layout.astro
-│   └── pages/
-│       └── index.astro
-└── package.json
+```bash
+pnpm install
+pnpm dev
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+The dev server prints its address, by default <http://localhost:4321>.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+| Command        | What it does                    |
+| :------------- | :------------------------------ |
+| `pnpm dev`     | Start the dev server            |
+| `pnpm build`   | Build the site into `dist/`     |
+| `pnpm preview` | Serve the built site locally    |
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Where things are
 
-## 🧞 Commands
+```
+src/
+├── assets/                  Tile icons
+├── components/
+│   └── BentoItem.astro      One link tile
+├── layouts/
+│   ├── Layout.astro         HTML shell, colours, analytics
+│   └── Legal.astro          Layout for the legal pages
+└── pages/
+    ├── index.astro          Home page
+    ├── privacy.astro
+    └── terms.astro
+```
 
-All commands are run from the root of the project, from a terminal:
+## Add or change a tile
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:3000`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+1. Put the icon in `src/assets/`.
+2. Add a `<BentoItem>` in `src/pages/index.astro`:
 
-## 👀 Want to learn more?
+   ```astro
+   <BentoItem
+     gridArea="blog"
+     url="https://example.com"
+     label="Blog"
+     icon={blogIcon}
+   />
+   ```
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+3. Add the same `gridArea` name to both `grid-template-areas` blocks in that
+   file: one for desktop, one for phones.
+
+Props: `rounded` rounds the icon's corners, and `accent` makes the tile solid
+orange.
+
+## Deploy
+
+Every push to `main` deploys to Vercel, which serves the live site. A GitHub
+Actions workflow also publishes a copy to GitHub Pages.
