@@ -1,124 +1,306 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import BentoItem from '../components/BentoItem.astro';
 
-import linkedInImage from '../assets/linkedin.png';
-import github from '../assets/github.png';
-import insta from '../assets/insta.png';
-import carthinghax from '../assets/carthinghax.png';
+const email = 'me@williamtcastro.dev';
+const urls = {
+  github: 'https://github.com/williamtcastro',
+  linkedin: 'https://wly.lol/job',
+  instagram: 'https://wly.lol/insta',
+  carthinghax: 'https://wly.lol/carthinghax',
+  email: `mailto:${email}`,
+};
+
+// Shared link attributes: open sites in a new tab and count the click.
+const link = (url: string) => ({
+  href: url,
+  target: url.startsWith('http') ? '_blank' : undefined,
+  rel: url.startsWith('http') ? 'noopener' : undefined,
+  'data-umami-event': 'outbound-link-click',
+  'data-umami-event-url': url,
+});
+
+const stations = [
+  {
+    tab: 'Hello',
+    name: "Hi, I'm William",
+    note: 'Web & Mobile React Developer',
+  },
+  { tab: 'GitHub', name: 'GitHub', note: 'Playing: my code', url: urls.github },
+  {
+    tab: 'LinkedIn',
+    name: 'LinkedIn',
+    note: 'Playing: my work',
+    url: urls.linkedin,
+  },
+  {
+    tab: 'Instagram',
+    name: 'Instagram',
+    note: 'Playing: my photos',
+    url: urls.instagram,
+  },
+  {
+    tab: 'CarThing Hax',
+    name: 'CarThing Hax',
+    note: 'Playing: things we took apart',
+    url: urls.carthinghax,
+  },
+  { tab: 'Email', name: 'Write to me', note: email, url: urls.email },
+];
+const ticks = Array.from({ length: 61 }, (_, i) => ({
+  x: 4 + (i * 992) / 60,
+  top: i % 10 === 5 ? 22 : i % 5 === 0 ? 48 : 64,
+  station: i % 10 === 5,
+}));
 ---
 
 <Layout title="Hi I'm William">
+  <Fragment slot="head">
+    <meta name="theme-color" content="#0c4a52" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Epilogue:wght@500;700;800&family=Righteous&display=swap"
+    />
+  </Fragment>
   <main>
-    <div class="bento">
-      <header>
-        <h1>Hi, I'm <span class="text-gradient">William</span></h1>
-        <p>Web & Mobile React Developer</p>
-      </header>
-      <BentoItem
-        gridArea="github"
-        url="https://github.com/williamtcastro"
-        label="GitHub"
-        icon={github}
-      />
-      <BentoItem
-        gridArea="linkedin"
-        url="https://wly.lol/job"
-        label="LinkedIn"
-        icon={linkedInImage}
-      />
-      <BentoItem
-        gridArea="insta"
-        url="https://wly.lol/insta"
-        label="Instagram"
-        icon={insta}
-      />
-      <BentoItem
-        gridArea="carthinghax"
-        url="https://wly.lol/carthinghax"
-        label="CarThing Hax"
-        icon={carthinghax}
-        rounded
-      />
-      <BentoItem
-        gridArea="email"
-        url="mailto:me@williamtcastro.dev"
-        label="me@williamtcastro.dev"
-        accent
+    <p class="intro">You're tuned in to</p>
+    <div class="programs" aria-live="polite">
+      {
+        stations.map(({ name, note, url }, i) => {
+          const Name = i === 0 ? 'h1' : 'h2';
+          return (
+            <div class:list={['program', { on: i === 0 }]}>
+              <Name class="name">
+                {url ? <a {...link(url)}>{name}</a> : name}
+              </Name>
+              <p class="note">{note}</p>
+            </div>
+          );
+        })
+      }
+    </div>
+    <div class="dial">
+      <svg viewBox="0 0 1000 92" preserveAspectRatio="none" aria-hidden="true">
+        {
+          ticks.map(({ x, top, station }) => (
+            <path class:list={{ station }} d={`M${x} 92V${top}`} />
+          ))
+        }
+      </svg>
+      <input
+        id="tuner"
+        type="range"
+        min="0"
+        max="120"
+        value="10"
+        aria-label="Tune the radio"
       />
     </div>
+    <div class="tabs">
+      {
+        stations.map(({ tab }, i) => (
+          <button type="button" class:list={{ on: i === 0 }}>
+            {tab}
+          </button>
+        ))
+      }
+    </div>
   </main>
+  <noscript
+    ><style is:inline>
+      .program {
+        visibility: visible !important;
+        position: static !important;
+      }
+      .dial,
+      .tabs {
+        display: none !important;
+      }
+    </style></noscript
+  >
 </Layout>
 
+<style is:global>
+  html {
+    background: #0c4a52;
+  }
+</style>
 <style>
   main {
     box-sizing: border-box;
-    display: grid;
-    align-content: center;
-    justify-content: center;
-    grid-template-columns: minmax(0, 42rem);
-    min-height: 100%;
-    padding: 1.5rem 1rem;
-    color: white;
-  }
-  .bento {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-areas:
-      'github name name'
-      'linkedin insta carthinghax'
-      'email email email';
-    gap: 0.875rem;
-  }
-  .bento > :global(*) {
-    box-sizing: border-box;
-  }
-  header {
-    grid-area: name;
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
-    gap: 0.625rem;
-    padding: 1.375rem;
-    border-radius: 18px;
-    background: rgba(52, 56, 64, 0.3);
+    justify-content: center;
+    max-width: 76rem;
+    min-height: 100svh;
+    margin: 0 auto;
+    padding: 2rem clamp(1.25rem, 5vw, 4rem);
+    overflow: hidden;
+    color: #ffefcf;
+    font-family: Epilogue, system-ui, sans-serif;
     text-align: left;
   }
-  h1 {
-    margin: 0;
-    font-size: clamp(2rem, 9vw, 3.5rem);
+  .intro {
+    margin: 0 0 clamp(2rem, 7svh, 4.5rem);
+    font-size: 1.2rem;
     font-weight: 700;
-    line-height: 1;
-    letter-spacing: -0.025em;
   }
-  p {
+  .programs {
+    display: grid;
+  }
+  .program {
+    grid-area: 1 / 1;
+    visibility: hidden;
+  }
+  .program:global(.on) {
+    visibility: visible;
+  }
+  .name {
     margin: 0;
-    color: #c0c5cf;
-    font-size: 1.0625rem;
+    font:
+      400 clamp(2.5rem, 11.5vw, 8.5rem) / 1.05 Righteous,
+      system-ui,
+      sans-serif;
+    white-space: nowrap;
   }
-  .text-gradient {
-    background-image: linear-gradient(
-      45deg,
-      rgb(var(--accent)),
-      rgb(var(--accent-light)) 55%,
-      #eeb193
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+  .name a {
+    color: inherit;
+    text-decoration-thickness: 0.05em;
+    text-underline-offset: 0.12em;
   }
-  @media (max-width: 700px) {
-    .bento {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-areas:
-        'name name'
-        'github linkedin'
-        'insta carthinghax'
-        'email email';
-      gap: 0.75rem;
+  .name a:hover {
+    color: #ff9c86;
+  }
+  .note {
+    margin: 0.6rem 0 0;
+    font-size: clamp(1.15rem, 2.2vw, 1.6rem);
+    font-weight: 500;
+  }
+  .dial {
+    position: relative;
+    margin-top: clamp(2.5rem, 8svh, 5rem);
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: 92px;
+  }
+  svg path {
+    stroke: #ffefcf;
+    stroke-width: 2;
+    opacity: 0.6;
+    vector-effect: non-scaling-stroke;
+  }
+  svg .station {
+    stroke-width: 4;
+    opacity: 1;
+  }
+  input {
+    appearance: none;
+    position: absolute;
+    top: -8px;
+    left: 0;
+    width: 100%;
+    height: 112px;
+    margin: 0;
+    background: none;
+    cursor: ew-resize;
+    touch-action: pan-y;
+  }
+  input::-webkit-slider-thumb {
+    appearance: none;
+    width: 8px;
+    height: 112px;
+    border-radius: 4px;
+    background: #ff5a45;
+    box-shadow: 0 0 0 5px #ff5a4540;
+  }
+  input::-moz-range-thumb {
+    width: 8px;
+    height: 112px;
+    border: 0;
+    border-radius: 4px;
+    background: #ff5a45;
+  }
+  .tabs {
+    display: flex;
+    margin-top: 1rem;
+  }
+  button {
+    flex: 1;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font:
+      500 1.05rem / 1.15 Epilogue,
+      system-ui,
+      sans-serif;
+    cursor: pointer;
+  }
+  button:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+  button:global(.on) {
+    color: #ff9c86;
+    font-weight: 800;
+  }
+  :focus-visible {
+    outline: 3px solid #ffefcf;
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+  @media (max-width: 640px) {
+    .tabs {
+      flex-wrap: wrap;
     }
-    header {
-      min-height: 10rem;
+    button {
+      flex: 1 0 33%;
     }
   }
 </style>
+
+<script>
+  const tuner = document.querySelector<HTMLInputElement>('#tuner')!;
+  const programs = [...document.querySelectorAll<HTMLElement>('.program')];
+  const tabs = [
+    ...document.querySelectorAll<HTMLButtonElement>('.tabs button'),
+  ];
+  const width = 120 / programs.length;
+  const middle = (index: number) => index * width + width / 2;
+
+  // Show the nearest station. It fades and leans while the needle is off centre.
+  function tune() {
+    const value = Number(tuner.value);
+    const index = Math.min(programs.length - 1, Math.floor(value / width));
+    const off = Math.max(0, Math.abs(value - middle(index)) - 4);
+    programs.forEach((program, i) =>
+      program.classList.toggle('on', i === index),
+    );
+    tabs.forEach((tab, i) => tab.classList.toggle('on', i === index));
+    programs[index].style.opacity = String(1 - off * 0.08);
+    programs[index].style.transform = `skewX(${off * -3}deg)`;
+    tuner.setAttribute('aria-valuetext', tabs[index].textContent!);
+    return index;
+  }
+
+  function goTo(index: number) {
+    tuner.value = String(middle(index));
+    tune();
+  }
+
+  tuner.addEventListener('input', tune);
+  tuner.addEventListener('change', () => goTo(tune()));
+  tuner.addEventListener('keydown', (event) => {
+    const step = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[
+      event.key
+    ];
+    if (!step) return;
+    event.preventDefault();
+    goTo(Math.max(0, Math.min(programs.length - 1, tune() + step)));
+  });
+  tabs.forEach((tab, i) => tab.addEventListener('click', () => goTo(i)));
+  tune();
+</script>
