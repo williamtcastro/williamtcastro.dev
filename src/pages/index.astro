@@ -1,7 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import BentoItem from '../components/BentoItem.astro';
-import { Image } from 'astro:assets';
 
 import linkedInImage from '../assets/linkedin.png';
 import github from '../assets/github.png';
@@ -12,122 +11,114 @@ import carthinghax from '../assets/carthinghax.png';
 <Layout title="Hi I'm William">
   <main>
     <div class="bento">
-      <BentoItem gridArea="linkedin" url="https://wly.lol/job">
-        <Image class="logo" alt={'linkedin'} src={linkedInImage} />
-      </BentoItem>
-      <BentoItem gridArea="github" url="https://wly.lol/git">
-        <Image class="logo" src={github} alt={'github'} />
-      </BentoItem>
-      <BentoItem gridArea="insta" url="https://wly.lol/insta">
-        <Image class="logo" src={insta} alt={'insta'} />
-      </BentoItem>
-      <BentoItem gridArea="name" url="mailto:me@williamtcastro.dev">
-        <h1 style="min-width: 100%;">
-          <span class="focus-in-expand">Hi, </span>
-          <span class="focus-in-expand" style="animation-delay: 0.6s;">
-            I'm
-          </span>
-          <span
-            class="focus-in-expand text-gradient"
-            style="animation-delay: 1s;">William</span
-          >
-        </h1>
-      </BentoItem>
-      <BentoItem gridArea="carthinghax" url="https://wly.lol/carthinghax">
-        <Image
-          src={carthinghax}
-          alt={'carthinghax'}
-          class="logo"
-          style="border-radius: 1rem;"
-        />
-      </BentoItem>
+      <header>
+        <h1>Hi, I'm <span class="text-gradient">William</span></h1>
+        <p>Web & Mobile React Developer</p>
+      </header>
+      <BentoItem
+        gridArea="github"
+        url="https://github.com/williamtcastro"
+        label="GitHub"
+        icon={github}
+      />
+      <BentoItem
+        gridArea="linkedin"
+        url="https://wly.lol/job"
+        label="LinkedIn"
+        icon={linkedInImage}
+      />
+      <BentoItem
+        gridArea="insta"
+        url="https://wly.lol/insta"
+        label="Instagram"
+        icon={insta}
+      />
+      <BentoItem
+        gridArea="carthinghax"
+        url="https://wly.lol/carthinghax"
+        label="CarThing Hax"
+        icon={carthinghax}
+        rounded
+      />
+      <BentoItem
+        gridArea="email"
+        url="mailto:me@williamtcastro.dev"
+        label="me@williamtcastro.dev"
+        accent
+      />
     </div>
   </main>
 </Layout>
 
 <style>
   main {
-    display: flex;
+    box-sizing: border-box;
+    display: grid;
+    align-content: center;
     justify-content: center;
-    align-items: center;
+    grid-template-columns: minmax(0, 42rem);
+    min-height: 100%;
+    padding: 1.5rem 1rem;
     color: white;
-    height: 100%;
-    width: 100%;
   }
   .bento {
     display: grid;
-    text-align: center;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-template-areas:
       'github name name'
-      'linkedin insta carthinghax';
-    gap: 0.25rem;
+      'linkedin insta carthinghax'
+      'email email email';
+    gap: 0.875rem;
+  }
+  .bento > :global(*) {
+    box-sizing: border-box;
+  }
+  header {
+    grid-area: name;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.625rem;
+    padding: 1.375rem;
+    border-radius: 18px;
+    background: rgba(52, 56, 64, 0.3);
+    text-align: left;
   }
   h1 {
-    font-size: 3rem;
+    margin: 0;
+    font-size: clamp(2rem, 9vw, 3.5rem);
     font-weight: 700;
     line-height: 1;
-    text-align: center;
-    color: #fff;
-    padding: 0 20px;
+    letter-spacing: -0.025em;
+  }
+  p {
+    margin: 0;
+    color: #c0c5cf;
+    font-size: 1.0625rem;
   }
   .text-gradient {
-    background-image: var(--accent-gradient);
+    background-image: linear-gradient(
+      45deg,
+      rgb(var(--accent)),
+      rgb(var(--accent-light)) 55%,
+      #eeb193
+    );
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
-    background-size: 400%;
-    background-position: 0%;
-  }
-
-  .logo {
-    width: 5rem;
-    height: 5rem;
-  }
-
-  .focus-in-expand {
-    -webkit-animation: focus-in-expand 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94)
-      both;
-    animation: focus-in-expand 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
-  }
-  @-webkit-keyframes focus-in-expand {
-    0% {
-      letter-spacing: -0.5em;
-      -webkit-filter: blur(12px);
-      filter: blur(12px);
-      opacity: 0;
-    }
-    100% {
-      -webkit-filter: blur(0px);
-      filter: blur(0px);
-      opacity: 1;
-    }
-  }
-  @keyframes focus-in-expand {
-    0% {
-      letter-spacing: -0.5em;
-      -webkit-filter: blur(12px);
-      filter: blur(12px);
-      opacity: 0;
-    }
-    100% {
-      -webkit-filter: blur(0px);
-      filter: blur(0px);
-      opacity: 1;
-    }
   }
   @media (max-width: 700px) {
-    main {
-      padding-top: 1rem;
-      height: unset;
-    }
     .bento {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       grid-template-areas:
-        'name'
-        'github'
-        'linkedin'
-        'insta'
-        'carthinghax';
-      gap: 0.25rem;
-      width: 100%;
+        'name name'
+        'github linkedin'
+        'insta carthinghax'
+        'email email';
+      gap: 0.75rem;
+    }
+    header {
+      min-height: 10rem;
     }
   }
 </style>
