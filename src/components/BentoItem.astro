@@ -1,50 +1,134 @@
 ---
-const { gridArea, url, bgColor, style } = Astro.props;
-const backgroundColor = bgColor ?? "rgba(52, 56, 64, 0.3)";
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  gridArea: string;
+  url: string;
+  label: string;
+  icon?: ImageMetadata;
+  rounded?: boolean;
+  accent?: boolean;
+}
+
+const { gridArea, url, label, icon, rounded, accent } = Astro.props;
+const external = url.startsWith('http');
 ---
 
-<a 
-  id={gridArea} 
-  href={url} 
-  target="_blank" 
+<a
+  id={gridArea}
+  class:list={['tile', { accent }]}
+  style={`grid-area: ${gridArea}`}
+  href={url}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener' : undefined}
   data-umami-event="outbound-link-click"
   data-umami-event-url={url}
-  >
-    <slot />
+>
+  {
+    icon && (
+      <Image
+        class:list={['logo', { rounded }]}
+        src={icon}
+        alt=""
+        width={44}
+        densities={[1, 2, 3]}
+        loading="eager"
+      />
+    )
+  }
+  <span class="label">
+    {label}
+    <svg viewBox="0 0 20 20" aria-hidden="true">
+      <path d="M5 15 15 5M7 5h8v8"></path>
+    </svg>
+  </span>
 </a>
 
-<style
-  define:vars={{ area: gridArea, bgColor: backgroundColor,  }}
->
-  a {
+<style>
+  .tile {
+    position: relative;
     display: flex;
-    flex: 1;
-    justify-content: center;
-    align-items: center;
-    grid-area: var(--area);
-    text-align: center;
-    padding: 20px;
-    margin: 10px;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+    min-height: 11rem;
+    padding: 1.25rem;
     border-radius: 18px;
-    background: var(--bgColor);
-    min-width: 10rem;
-    min-height: 10rem;
-    cursor: pointer;
-    user-select: none;
-    text-decoration: none;
+    background: rgba(52, 56, 64, 0.3);
     color: white;
+    text-align: left;
+    text-decoration: none;
+    transition:
+      background 200ms ease-out,
+      transform 200ms ease-out;
   }
-
-  a:hover {
-    background: rgba(255, 255, 255, 0.25);
-    transition: 200ms ease-in-out;
+  .tile:hover {
+    background: rgba(82, 88, 101, 0.45);
   }
-
+  .tile:active {
+    transform: scale(0.98);
+  }
+  .tile:focus-visible {
+    outline: 3px solid rgb(var(--accent-light));
+    outline-offset: 3px;
+  }
+  .logo {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+  }
+  .rounded {
+    border-radius: 10px;
+  }
+  .label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.4rem;
+    overflow-wrap: anywhere;
+  }
+  svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: #9ba1ae;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 200ms ease-out;
+  }
+  .tile:hover svg {
+    transform: translate(3px, -3px);
+  }
+  .accent {
+    min-height: 0;
+    background: rgb(var(--accent));
+    color: #13151a;
+    font-weight: 600;
+  }
+  .accent:hover {
+    background: rgb(var(--accent-light));
+  }
+  .accent svg {
+    stroke: currentColor;
+  }
   @media (max-width: 700px) {
-    a {
-      
-      width: 100%;
+    .tile:not(.accent) {
+      min-height: 8rem;
+      padding: 1rem;
+    }
+    .tile:not(.accent) svg {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
     }
   }
-
+  @media (prefers-reduced-motion: reduce) {
+    .tile,
+    svg {
+      transition: none;
+    }
+  }
 </style>
