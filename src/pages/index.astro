@@ -4,7 +4,6 @@ import Layout from '../layouts/Layout.astro';
 const email = 'me@williamtcastro.dev';
 const urls = {
   github: 'https://github.com/williamtcastro',
-  linkedin: 'https://wly.lol/job',
   instagram: 'https://www.instagram.com/williamtcastro/',
   carthinghax: 'https://discord.gg/YACmDGAMy5',
   email: `mailto:${email}`,
@@ -35,10 +34,10 @@ const link = (url: string) => ({
         <h1>Hi, I'm William</h1>
         <p>I make web and mobile apps with React.</p>
         <p>
-          My code lives on <a {...link(urls.github)}>GitHub</a>, my work is on <a
-            {...link(urls.linkedin)}>LinkedIn</a
-          > and my photos are on <a {...link(urls.instagram)}>Instagram</a>. I
-          also spend time on <a {...link(urls.carthinghax)}>CarThing Hax</a>.
+          My code lives on <a {...link(urls.github)}>GitHub</a> and my photos are
+          on <a {...link(urls.instagram)}>Instagram</a>. I also spend time on <a
+            {...link(urls.carthinghax)}>CarThing Hax</a
+          >.
         </p>
         <p>Write back soon,<br /><a {...link(urls.email)}>{email}</a></p>
       </div>
