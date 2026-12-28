@@ -2,7 +2,6 @@
 import Layout from '../layouts/Layout.astro';
 import BentoItem from '../components/BentoItem.astro';
 
-import linkedInImage from '../assets/linkedin.png';
 import github from '../assets/github.png';
 import insta from '../assets/insta.png';
 import carthinghax from '../assets/carthinghax.png';
@@ -20,12 +19,6 @@ import carthinghax from '../assets/carthinghax.png';
         url="https://github.com/williamtcastro"
         label="GitHub"
         icon={github}
-      />
-      <BentoItem
-        gridArea="linkedin"
-        url="https://wly.lol/job"
-        label="LinkedIn"
-        icon={linkedInImage}
       />
       <BentoItem
         gridArea="insta"
@@ -65,8 +58,8 @@ import carthinghax from '../assets/carthinghax.png';
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-template-areas:
-      'github name name'
-      'linkedin insta carthinghax'
+      'name name name'
+      'github insta carthinghax'
       'email email email';
     gap: 0.875rem;
   }
@@ -75,6 +68,7 @@ import carthinghax from '../assets/carthinghax.png';
   }
   header {
     grid-area: name;
+    min-height: 11rem;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
@@ -112,8 +106,8 @@ import carthinghax from '../assets/carthinghax.png';
       grid-template-columns: repeat(2, minmax(0, 1fr));
       grid-template-areas:
         'name name'
-        'github linkedin'
-        'insta carthinghax'
+        'github insta'
+        'carthinghax carthinghax'
         'email email';
       gap: 0.75rem;
     }
