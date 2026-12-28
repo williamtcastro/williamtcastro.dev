@@ -4,7 +4,6 @@ import Layout from '../layouts/Layout.astro';
 const email = 'me@williamtcastro.dev';
 const urls = {
   github: 'https://github.com/williamtcastro',
-  linkedin: 'https://wly.lol/job',
   instagram: 'https://www.instagram.com/williamtcastro/',
   carthinghax: 'https://discord.gg/YACmDGAMy5',
   email: `mailto:${email}`,
@@ -60,28 +59,21 @@ const link = (url: string) => ({
           <path class="rod" d="M556 104V150M384 172Q540 132 630 172"></path>
           <g class="sway" style="--x:384px;--y:172px;--a:1.5deg;--t:2.7s">
             <path class="rod" d="M384 172V270"></path>
-            <a {...link(urls.linkedin)}
+            <a {...link(urls.email)} aria-label={`Email ${email}`}
               ><path
-                d="M300 330Q318 262 392 268T468 346Q440 420 372 408T300 330Z"
-                fill="#1650c9"></path><text x="384" y="348" fill="#fff"
-                >LinkedIn</text
+                d="M384 264L466 384H302Z"
+                fill="#ff7d4d"
+                stroke="#ff7d4d"
+                stroke-width="14"
+                stroke-linejoin="round"></path><text x="384" y="370">Email</text
               ></a
             >
           </g>
           <g class="sway" style="--x:630px;--y:172px;--a:1.5deg;--t:3.3s">
-            <path class="rod" d="M630 172V226M630 380V446"></path>
+            <path class="rod" d="M630 172V226"></path>
             <a {...link(urls.instagram)}
               ><ellipse cx="626" cy="302" rx="94" ry="78" fill="#141414"
               ></ellipse><text x="626" y="312" fill="#fff">Instagram</text></a
-            >
-            <a {...link(urls.email)} aria-label={`Email ${email}`}
-              ><path
-                d="M630 440L712 560H548Z"
-                fill="#ff7d4d"
-                stroke="#ff7d4d"
-                stroke-width="14"
-                stroke-linejoin="round"></path><text x="630" y="546">Email</text
-              ></a
             >
           </g>
         </g>
