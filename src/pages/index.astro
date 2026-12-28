@@ -1,133 +1,214 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import BentoItem from '../components/BentoItem.astro';
-import { Image } from 'astro:assets';
 
-import linkedInImage from '../assets/linkedin.png';
-import github from '../assets/github.png';
-import insta from '../assets/insta.png';
-import carthinghax from '../assets/carthinghax.png';
+// One continuous pen stroke: laptop, briefcase, camera, Car Thing, envelope.
+const line =
+  'M36 262C180 236 330 284 470 256C600 230 690 270 640 330L420 330Q406 330 406 344L406 450L370 484L670 484L634 450L634 344Q634 330 620 330Q634 330 634 344L634 450L406 450L370 484C320 545 430 560 310 620L310 760L90 760L90 620L250 620L250 592Q250 578 236 578L164 578Q150 578 150 592L150 620L310 620L310 690L90 690L90 760C90 850 380 790 420 900L480 900L500 870L570 870L590 900L650 900L650 1040L420 1040L420 970L475 970A60 60 0 1 1 595 970A60 60 0 1 1 475 970L420 970L420 1040C400 1120 330 1070 300 1130L100 1130Q80 1130 80 1150L80 1250Q80 1270 100 1270L300 1270Q320 1270 320 1250L320 1150Q320 1130 300 1130L225 1130L225 1200L240 1200A33 33 0 1 1 306 1200A33 33 0 1 1 240 1200L225 1200L225 1270C225 1350 370 1290 410 1370L530 1455L650 1370L650 1515L410 1515L410 1370L650 1370';
+
+const links = [
+  {
+    label: 'GitHub',
+    note: 'the code I write',
+    url: 'https://github.com/williamtcastro',
+    left: 6,
+    top: 22.6,
+  },
+  {
+    label: 'LinkedIn',
+    note: 'where I have worked',
+    url: 'https://wly.lol/job',
+    left: 53,
+    top: 40.4,
+  },
+  {
+    label: 'Instagram',
+    note: 'what I see',
+    url: 'https://wly.lol/insta',
+    left: 6,
+    top: 59,
+  },
+  {
+    label: 'CarThing Hax',
+    note: 'what I tinker with',
+    url: 'https://wly.lol/carthinghax',
+    left: 53,
+    top: 74.5,
+  },
+  {
+    label: 'Write to me',
+    note: 'me@williamtcastro.dev',
+    url: 'mailto:me@williamtcastro.dev',
+    left: 5,
+    top: 89,
+  },
+];
 ---
 
 <Layout title="Hi I'm William">
+  <Fragment slot="head">
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&display=swap"
+    />
+  </Fragment>
   <main>
-    <div class="bento">
-      <BentoItem gridArea="linkedin" url="https://wly.lol/job">
-        <Image class="logo" alt={'linkedin'} src={linkedInImage} />
-      </BentoItem>
-      <BentoItem gridArea="github" url="https://wly.lol/git">
-        <Image class="logo" src={github} alt={'github'} />
-      </BentoItem>
-      <BentoItem gridArea="insta" url="https://wly.lol/insta">
-        <Image class="logo" src={insta} alt={'insta'} />
-      </BentoItem>
-      <BentoItem gridArea="name" url="mailto:me@williamtcastro.dev">
-        <h1 style="min-width: 100%;">
-          <span class="focus-in-expand">Hi, </span>
-          <span class="focus-in-expand" style="animation-delay: 0.6s;">
-            I'm
-          </span>
-          <span
-            class="focus-in-expand text-gradient"
-            style="animation-delay: 1s;">William</span
-          >
-        </h1>
-      </BentoItem>
-      <BentoItem gridArea="carthinghax" url="https://wly.lol/carthinghax">
-        <Image
-          src={carthinghax}
-          alt={'carthinghax'}
-          class="logo"
-          style="border-radius: 1rem;"
-        />
-      </BentoItem>
+    <div class="sheet" id="sheet">
+      <svg viewBox="0 0 720 1550" aria-hidden="true">
+        <path d={line}></path>
+        <path class="ink" id="ink" d={line} pathLength="1"></path>
+      </svg>
+      <h1>Hi, I'm William</h1>
+      <p class="role">Web & Mobile React Developer</p>
+      <nav aria-label="Find me">
+        {
+          links.map(({ label, note, url, left, top }) => {
+            const external = url.startsWith('http');
+            return (
+              <a
+                href={url}
+                style={`left: ${left}%; top: ${top}%`}
+                target={external ? '_blank' : undefined}
+                rel={external ? 'noopener' : undefined}
+                data-umami-event="outbound-link-click"
+                data-umami-event-url={url}
+              >
+                {label}
+                <small>{note}</small>
+              </a>
+            );
+          })
+        }
+      </nav>
     </div>
   </main>
 </Layout>
 
+<style is:global>
+  html {
+    background: #fff;
+  }
+</style>
 <style>
   main {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: white;
-    height: 100%;
-    width: 100%;
+    padding: 0 0 2rem;
+    color: #1b2fd0;
+    font-family: Gaegu, 'Comic Sans MS', cursive;
+    font-weight: 700;
+    text-align: left;
   }
-  .bento {
-    display: grid;
-    text-align: center;
-    grid-template-areas:
-      'github name name'
-      'linkedin insta carthinghax';
-    gap: 0.25rem;
+  .sheet {
+    container-type: inline-size;
+    position: relative;
+    max-width: 720px;
+    margin: 0 auto;
+    aspect-ratio: 720 / 1550;
+  }
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  path {
+    fill: none;
+    stroke: #1b2fd0;
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .ink {
+    stroke: #ff4a36;
+    stroke-width: 9;
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: 1;
+    visibility: hidden;
+    transition: stroke-dashoffset 0.5s ease-out;
   }
   h1 {
-    font-size: 3rem;
-    font-weight: 700;
+    position: absolute;
+    left: 5%;
+    top: 1%;
+    margin: 0;
+    max-width: 90%;
+    font-size: 15.2cqi;
+    line-height: 0.86;
+    letter-spacing: -0.02em;
+  }
+  .role {
+    position: absolute;
+    left: 5.4%;
+    top: 13%;
+    margin: 0;
+    font-size: clamp(0.95rem, 4cqi, 1.75rem);
     line-height: 1;
-    text-align: center;
-    color: #fff;
-    padding: 0 20px;
   }
-  .text-gradient {
-    background-image: var(--accent-gradient);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-size: 400%;
-    background-position: 0%;
+  a {
+    position: absolute;
+    width: 46%;
+    color: inherit;
+    font-size: clamp(1.5rem, 6.4cqi, 2.9rem);
+    line-height: 0.95;
+    text-decoration: none;
   }
-
-  .logo {
-    width: 5rem;
-    height: 5rem;
+  a:last-child {
+    width: 51%;
   }
-
-  .focus-in-expand {
-    -webkit-animation: focus-in-expand 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94)
-      both;
-    animation: focus-in-expand 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  a:hover {
+    color: #d92c19;
   }
-  @-webkit-keyframes focus-in-expand {
-    0% {
-      letter-spacing: -0.5em;
-      -webkit-filter: blur(12px);
-      filter: blur(12px);
-      opacity: 0;
-    }
-    100% {
-      -webkit-filter: blur(0px);
-      filter: blur(0px);
-      opacity: 1;
-    }
+  a:focus-visible {
+    outline: 3px solid #d92c19;
+    outline-offset: 6px;
+    border-radius: 4px;
   }
-  @keyframes focus-in-expand {
-    0% {
-      letter-spacing: -0.5em;
-      -webkit-filter: blur(12px);
-      filter: blur(12px);
-      opacity: 0;
-    }
-    100% {
-      -webkit-filter: blur(0px);
-      filter: blur(0px);
-      opacity: 1;
-    }
+  small {
+    display: block;
+    margin-top: 0.35rem;
+    font-size: clamp(1rem, 3.5cqi, 1.55rem);
+    line-height: 1.1;
   }
-  @media (max-width: 700px) {
-    main {
-      padding-top: 1rem;
-      height: unset;
-    }
-    .bento {
-      grid-template-areas:
-        'name'
-        'github'
-        'linkedin'
-        'insta'
-        'carthinghax';
-      gap: 0.25rem;
-      width: 100%;
+  @media (prefers-reduced-motion: reduce) {
+    .ink {
+      transition: none !important;
     }
   }
 </style>
+
+<script>
+  const sheet = document.querySelector<HTMLElement>('#sheet')!;
+  const ink = document.querySelector<SVGPathElement>('#ink')!;
+  const steps = 400;
+  const total = ink.getTotalLength();
+  const heights = Array.from(
+    { length: steps + 1 },
+    (_, i) => ink.getPointAtLength((total * i) / steps).y,
+  );
+
+  // Draw the red ink down to a height, given as a 0-1 fraction of the sheet.
+  function drawTo(fraction: number) {
+    const y = fraction * 1550;
+    let reached = 0;
+    heights.forEach((height, i) => {
+      if (height <= y) reached = i;
+    });
+    ink.style.strokeDashoffset = String(1 - reached / steps);
+  }
+
+  function followScroll() {
+    const { top, height } = sheet.getBoundingClientRect();
+    const atEnd =
+      innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    drawTo(atEnd ? 1 : (innerHeight * 0.6 - top) / height);
+  }
+
+  // With nothing to scroll, draw the whole line slowly instead.
+  if (document.documentElement.scrollHeight <= innerHeight + 4) {
+    ink.style.transitionDuration = '3s';
+  }
+  ink.style.visibility = 'visible';
+  requestAnimationFrame(() => requestAnimationFrame(followScroll));
+  addEventListener('scroll', followScroll, { passive: true });
+  addEventListener('resize', followScroll);
+</script>
