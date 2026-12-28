@@ -1,124 +1,234 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import BentoItem from '../components/BentoItem.astro';
 
-import linkedInImage from '../assets/linkedin.png';
-import github from '../assets/github.png';
-import insta from '../assets/insta.png';
-import carthinghax from '../assets/carthinghax.png';
+const email = 'me@williamtcastro.dev';
+const urls = {
+  github: 'https://github.com/williamtcastro',
+  linkedin: 'https://wly.lol/job',
+  instagram: 'https://wly.lol/insta',
+  carthinghax: 'https://wly.lol/carthinghax',
+  email: `mailto:${email}`,
+};
+
+// Shared link attributes: open sites in a new tab and count the click.
+const link = (url: string) => ({
+  href: url,
+  target: url.startsWith('http') ? '_blank' : undefined,
+  rel: url.startsWith('http') ? 'noopener' : undefined,
+  'data-umami-event': 'outbound-link-click',
+  'data-umami-event-url': url,
+});
+
+const links = [
+  { label: 'GitHub', url: urls.github },
+  { label: 'LinkedIn', url: urls.linkedin },
+  { label: 'Instagram', url: urls.instagram },
+  { label: 'CarThing Hax', url: urls.carthinghax },
+  { label: 'Email', url: urls.email },
+];
 ---
 
 <Layout title="Hi I'm William">
+  <Fragment slot="head">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Epilogue:wght@500;700;800&display=swap"
+    />
+    <script is:inline>
+      // Before first paint: last choice, or off for visitors who prefer dark.
+      (() => {
+        let saved = null;
+        try {
+          saved = localStorage.getItem('lamp');
+        } catch {}
+        const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.lamp = saved || (dark ? 'off' : 'on');
+      })();
+    </script>
+  </Fragment>
   <main>
-    <div class="bento">
-      <header>
-        <h1>Hi, I'm <span class="text-gradient">William</span></h1>
-        <p>Web & Mobile React Developer</p>
-      </header>
-      <BentoItem
-        gridArea="github"
-        url="https://github.com/williamtcastro"
-        label="GitHub"
-        icon={github}
-      />
-      <BentoItem
-        gridArea="linkedin"
-        url="https://wly.lol/job"
-        label="LinkedIn"
-        icon={linkedInImage}
-      />
-      <BentoItem
-        gridArea="insta"
-        url="https://wly.lol/insta"
-        label="Instagram"
-        icon={insta}
-      />
-      <BentoItem
-        gridArea="carthinghax"
-        url="https://wly.lol/carthinghax"
-        label="CarThing Hax"
-        icon={carthinghax}
-        rounded
-      />
-      <BentoItem
-        gridArea="email"
-        url="mailto:me@williamtcastro.dev"
-        label="me@williamtcastro.dev"
-        accent
-      />
+    <div class="cone"></div>
+    <div class="wire"></div>
+    <svg class="lamp" viewBox="258 0 204 100" aria-hidden="true">
+      <circle class="bulb" cx="360" cy="80" r="27"></circle>
+      <path d="M340 2h40v18Q452 30 462 86H258Q268 30 340 20Z" fill="#ff6f59"
+      ></path>
+      <path d="M340 20Q268 30 258 86h34Q300 38 352 20Z" fill="#ff9a85"></path>
+    </svg>
+    <button id="cord" type="button" aria-label="Lamp" title="Pull the cord"
+    ></button>
+    <div class="text">
+      <h1>Hi, I'm William</h1>
+      <p>Web & Mobile React Developer</p>
+      <nav aria-label="Find me">
+        {links.map(({ label, url }) => <a {...link(url)}>{label}</a>)}
+      </nav>
     </div>
   </main>
 </Layout>
 
+<style is:global>
+  html {
+    background: #321042;
+  }
+  html[data-lamp='off'] {
+    background: #1b0726;
+  }
+</style>
 <style>
   main {
-    box-sizing: border-box;
-    display: grid;
-    align-content: center;
-    justify-content: center;
-    grid-template-columns: minmax(0, 42rem);
-    min-height: 100%;
-    padding: 1.5rem 1rem;
-    color: white;
+    --lamp: clamp(6.5rem, 28vw, 15rem);
+    --drop: 12svh;
+    --bottom: calc(var(--drop) + var(--lamp) * 0.42);
+    position: relative;
+    min-height: 100svh;
+    overflow: hidden;
+    color: #38103f;
+    font-family: Epilogue, system-ui, sans-serif;
+    transition: color 0.25s;
   }
-  .bento {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-areas:
-      'github name name'
-      'linkedin insta carthinghax'
-      'email email email';
-    gap: 0.875rem;
+  .cone {
+    position: absolute;
+    inset: var(--bottom) 0 0;
+    background: #ffd27a;
+    --edge: calc((50vw - var(--lamp) * 0.47) * 0.72);
+    clip-path: polygon(
+      calc(50% - var(--lamp) * 0.47) 0,
+      calc(50% + var(--lamp) * 0.47) 0,
+      100% var(--edge),
+      100% 100%,
+      0 100%,
+      0 var(--edge)
+    );
+    transition: opacity 0.25s;
   }
-  .bento > :global(*) {
-    box-sizing: border-box;
+  .wire {
+    position: absolute;
+    top: 0;
+    left: calc(50% - 2px);
+    width: 4px;
+    height: calc(var(--drop) + 4px);
+    background: #f3d8ff;
   }
-  header {
-    grid-area: name;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    gap: 0.625rem;
-    padding: 1.375rem;
-    border-radius: 18px;
-    background: rgba(52, 56, 64, 0.3);
-    text-align: left;
+  .lamp {
+    position: absolute;
+    top: var(--drop);
+    left: calc(50% - var(--lamp) / 2);
+    width: var(--lamp);
+    overflow: visible;
+  }
+  .bulb {
+    fill: #fff6d8;
+    transition: fill 0.25s;
+  }
+  button {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: calc(50% + var(--lamp) * 0.62);
+    width: 44px;
+    height: calc(var(--bottom) + 3rem);
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  button::before {
+    content: '';
+    position: absolute;
+    top: -2rem;
+    bottom: 16px;
+    left: 20px;
+    width: 3px;
+    background: #f3d8ff;
+  }
+  button::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 12px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #ff6f59;
+  }
+  button:active {
+    transform: translateY(12px);
+  }
+  .text {
+    position: relative;
+    padding: calc(var(--bottom) + clamp(8.25rem, 22svh, 13rem)) 1.25rem 3rem;
   }
   h1 {
     margin: 0;
-    font-size: clamp(2rem, 9vw, 3.5rem);
-    font-weight: 700;
+    font-size: clamp(2.4rem, 10vw, 5.75rem);
+    font-weight: 800;
     line-height: 1;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.045em;
   }
   p {
-    margin: 0;
-    color: #c0c5cf;
-    font-size: 1.0625rem;
+    margin: 0.75rem 0 0;
+    font-size: clamp(1.05rem, 3vw, 1.4rem);
+    font-weight: 500;
   }
-  .text-gradient {
-    background-image: linear-gradient(
-      45deg,
-      rgb(var(--accent)),
-      rgb(var(--accent-light)) 55%,
-      #eeb193
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.75rem;
+    margin-top: 1.25rem;
+    font-size: clamp(1.05rem, 3vw, 1.3rem);
+    font-weight: 700;
   }
-  @media (max-width: 700px) {
-    .bento {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-areas:
-        'name name'
-        'github linkedin'
-        'insta carthinghax'
-        'email email';
-      gap: 0.75rem;
-    }
-    header {
-      min-height: 10rem;
+  a {
+    padding: 0.5rem 0;
+    color: inherit;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+  }
+  a:hover {
+    text-decoration-thickness: 4px;
+  }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+  button:focus-visible {
+    outline-color: #ff9a85;
+  }
+  :global([data-lamp='off']) main {
+    color: #f3d8ff;
+  }
+  :global([data-lamp='off']) .cone {
+    opacity: 0;
+  }
+  :global([data-lamp='off']) .bulb {
+    fill: #6d4a80;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    main,
+    .cone,
+    .bulb,
+    button {
+      transition: none;
     }
   }
 </style>
+
+<script>
+  const root = document.documentElement;
+  const cord = document.querySelector<HTMLButtonElement>('#cord')!;
+  const sync = () =>
+    cord.setAttribute('aria-pressed', String(root.dataset.lamp === 'on'));
+
+  sync();
+  cord.addEventListener('click', () => {
+    root.dataset.lamp = root.dataset.lamp === 'on' ? 'off' : 'on';
+    sync();
+    try {
+      localStorage.setItem('lamp', root.dataset.lamp);
+    } catch {}
+  });
+</script>

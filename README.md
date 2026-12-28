@@ -1,6 +1,6 @@
 # williamtcastro.dev
 
-My personal site: a small dark bento grid with my links and email.
+My personal site: a lamp that lights my name, with a cord that switches light and dark mode.
 
 **Live:** [williamtcastro.dev](https://williamtcastro.dev)
 
@@ -31,9 +31,9 @@ The dev server prints its address, by default <http://localhost:4321>.
 
 ```
 src/
-├── assets/                  Tile icons
+├── assets/                  Tile icons (not used by this design)
 ├── components/
-│   └── BentoItem.astro      One link tile
+│   └── BentoItem.astro      One link tile (not used by this design)
 ├── layouts/
 │   ├── Layout.astro         HTML shell, colours, analytics
 │   └── Legal.astro          Layout for the legal pages
@@ -43,25 +43,9 @@ src/
     └── terms.astro
 ```
 
-## Add or change a tile
+## Change the links
 
-1. Put the icon in `src/assets/`.
-2. Add a `<BentoItem>` in `src/pages/index.astro`:
-
-   ```astro
-   <BentoItem
-     gridArea="blog"
-     url="https://example.com"
-     label="Blog"
-     icon={blogIcon}
-   />
-   ```
-
-3. Add the same `gridArea` name to both `grid-template-areas` blocks in that
-   file: one for desktop, one for phones.
-
-Props: `rounded` rounds the icon's corners, and `accent` makes the tile solid
-orange.
+Edit the `urls` and `links` lists in `src/pages/index.astro`.
 
 ## Deploy
 
