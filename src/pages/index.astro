@@ -1,124 +1,219 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import BentoItem from '../components/BentoItem.astro';
 
-import linkedInImage from '../assets/linkedin.png';
-import github from '../assets/github.png';
-import insta from '../assets/insta.png';
-import carthinghax from '../assets/carthinghax.png';
+const email = 'me@williamtcastro.dev';
+const urls = {
+  github: 'https://github.com/williamtcastro',
+  linkedin: 'https://wly.lol/job',
+  instagram: 'https://wly.lol/insta',
+  carthinghax: 'https://wly.lol/carthinghax',
+  email: `mailto:${email}`,
+};
+
+// Shared link attributes: open sites in a new tab and count the click.
+const link = (url: string) => ({
+  href: url,
+  target: url.startsWith('http') ? '_blank' : undefined,
+  rel: url.startsWith('http') ? 'noopener' : undefined,
+  'data-umami-event': 'outbound-link-click',
+  'data-umami-event-url': url,
+});
 ---
 
 <Layout title="Hi I'm William">
+  <Fragment slot="head">
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700&display=swap"
+    />
+  </Fragment>
   <main>
-    <div class="bento">
-      <header>
-        <h1>Hi, I'm <span class="text-gradient">William</span></h1>
-        <p>Web & Mobile React Developer</p>
-      </header>
-      <BentoItem
-        gridArea="github"
-        url="https://github.com/williamtcastro"
-        label="GitHub"
-        icon={github}
-      />
-      <BentoItem
-        gridArea="linkedin"
-        url="https://wly.lol/job"
-        label="LinkedIn"
-        icon={linkedInImage}
-      />
-      <BentoItem
-        gridArea="insta"
-        url="https://wly.lol/insta"
-        label="Instagram"
-        icon={insta}
-      />
-      <BentoItem
-        gridArea="carthinghax"
-        url="https://wly.lol/carthinghax"
-        label="CarThing Hax"
-        icon={carthinghax}
-        rounded
-      />
-      <BentoItem
-        gridArea="email"
-        url="mailto:me@williamtcastro.dev"
-        label="me@williamtcastro.dev"
-        accent
-      />
-    </div>
+    <header>
+      <h1>Hi, I'm William</h1>
+      <p>Web & Mobile React Developer</p>
+    </header>
+    <!-- Each .sway group turns around the point it hangs from (--x, --y). -->
+    <svg viewBox="0 0 770 610" role="group" aria-label="Find me">
+      <g class="sway" style="--x:350px;--y:0px;--a:.7deg;--t:4.2s">
+        <path class="rod" d="M350 -900V84M132 104Q350 64 556 104"></path>
+        <g class="sway" style="--x:132px;--y:104px;--a:2.6deg;--t:3.1s">
+          <path class="rod" d="M132 104V180M132 340V420"></path>
+          <a {...link(urls.github)}
+            ><circle cx="132" cy="262" r="84" fill="#e8321f"></circle><text
+              x="132"
+              y="273"
+              fill="#fff">GitHub</text
+            ></a
+          >
+          <a {...link(urls.carthinghax)}
+            ><path
+              d="M42 470Q132 370 222 470Q200 570 132 570T42 470Z"
+              fill="#ffcc1d"></path><text x="132" y="478">CarThing</text><text
+              x="132"
+              y="512">Hax</text
+            ></a
+          >
+        </g>
+        <g class="sway" style="--x:556px;--y:104px;--a:1.2deg;--t:3.6s">
+          <path class="rod" d="M556 104V150M384 172Q540 132 630 172"></path>
+          <g class="sway" style="--x:384px;--y:172px;--a:1.5deg;--t:2.7s">
+            <path class="rod" d="M384 172V270"></path>
+            <a {...link(urls.linkedin)}
+              ><path
+                d="M300 330Q318 262 392 268T468 346Q440 420 372 408T300 330Z"
+                fill="#1650c9"></path><text x="384" y="348" fill="#fff"
+                >LinkedIn</text
+              ></a
+            >
+          </g>
+          <g class="sway" style="--x:630px;--y:172px;--a:1.5deg;--t:3.3s">
+            <path class="rod" d="M630 172V226M630 380V446"></path>
+            <a {...link(urls.instagram)}
+              ><ellipse cx="626" cy="302" rx="94" ry="78" fill="#141414"
+              ></ellipse><text x="626" y="312" fill="#fff">Instagram</text></a
+            >
+            <a {...link(urls.email)} aria-label={`Email ${email}`}
+              ><path
+                d="M630 440L712 560H548Z"
+                fill="#ff7d4d"
+                stroke="#ff7d4d"
+                stroke-width="14"
+                stroke-linejoin="round"></path><text x="630" y="546">Email</text
+              ></a
+            >
+          </g>
+        </g>
+      </g>
+    </svg>
   </main>
 </Layout>
 
+<style is:global>
+  html {
+    background: #fff;
+  }
+</style>
 <style>
   main {
-    box-sizing: border-box;
-    display: grid;
-    align-content: center;
-    justify-content: center;
-    grid-template-columns: minmax(0, 42rem);
-    min-height: 100%;
-    padding: 1.5rem 1rem;
-    color: white;
-  }
-  .bento {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-areas:
-      'github name name'
-      'linkedin insta carthinghax'
-      'email email email';
-    gap: 0.875rem;
-  }
-  .bento > :global(*) {
-    box-sizing: border-box;
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: space-between;
+    min-height: 100svh;
+    overflow: hidden;
+    color: #141414;
+    font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+    text-align: left;
   }
   header {
-    grid-area: name;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    gap: 0.625rem;
-    padding: 1.375rem;
-    border-radius: 18px;
-    background: rgba(52, 56, 64, 0.3);
-    text-align: left;
+    padding: 1rem 1.5rem 2rem;
   }
   h1 {
     margin: 0;
-    font-size: clamp(2rem, 9vw, 3.5rem);
+    font-size: clamp(2.4rem, 10vw, 6rem);
     font-weight: 700;
     line-height: 1;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.045em;
   }
   p {
-    margin: 0;
-    color: #c0c5cf;
-    font-size: 1.0625rem;
+    margin: 0.5rem 0 0;
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    font-weight: 500;
   }
-  .text-gradient {
-    background-image: linear-gradient(
-      45deg,
-      rgb(var(--accent)),
-      rgb(var(--accent-light)) 55%,
-      #eeb193
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+  svg {
+    display: block;
+    width: 100%;
+    max-width: calc(78svh * 770 / 610);
+    margin: auto;
+    overflow: visible;
   }
-  @media (max-width: 700px) {
-    .bento {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-areas:
-        'name name'
-        'github linkedin'
-        'insta carthinghax'
-        'email email';
-      gap: 0.75rem;
+  .rod {
+    fill: none;
+    stroke: #141414;
+    stroke-width: 4;
+    stroke-linecap: round;
+  }
+  text {
+    font-size: 31px;
+    font-weight: 700;
+    text-anchor: middle;
+  }
+  a:hover text {
+    text-decoration: underline;
+  }
+  a:focus-visible {
+    outline: 4px solid #141414;
+    outline-offset: 4px;
+  }
+  .sway {
+    transform-box: view-box;
+    transform-origin: var(--x) var(--y);
+    animation: sway var(--t) ease-in-out infinite alternate;
+  }
+  .sway:global(.swing) {
+    animation: swing 1.6s ease-out;
+  }
+  @keyframes sway {
+    from {
+      transform: rotate(calc(var(--a) * -1));
+    }
+    to {
+      transform: rotate(var(--a));
+    }
+  }
+  @keyframes swing {
+    15% {
+      transform: rotate(13deg);
+    }
+    40% {
+      transform: rotate(-9deg);
+    }
+    65% {
+      transform: rotate(5deg);
+    }
+    85% {
+      transform: rotate(-2deg);
+    }
+  }
+  @media (min-width: 900px) and (min-aspect-ratio: 5/4) {
+    main {
+      flex-direction: row;
+      justify-content: space-between;
     }
     header {
-      min-height: 10rem;
+      align-self: flex-end;
+      flex: none;
+      width: 34vw;
+      box-sizing: border-box;
+      padding: 0 0 3.5rem 4vw;
+    }
+    h1 {
+      font-size: clamp(3.5rem, 7.4vw, 8rem);
+      line-height: 0.92;
+    }
+    svg {
+      width: 62vw;
+      max-width: calc(96svh * 770 / 610);
+      margin: 0 1vw 0 auto;
+      align-self: flex-start;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sway,
+    .sway:global(.swing) {
+      animation: none;
     }
   }
 </style>
+
+<script>
+  // Give a shape a push when someone touches it.
+  document.querySelectorAll<SVGAElement>('main svg a').forEach((a) => {
+    const group = a.closest<SVGGElement>('.sway')!;
+    a.addEventListener('pointerenter', () => group.classList.add('swing'));
+    group.addEventListener('animationend', (event) => {
+      if (event.target === group) group.classList.remove('swing');
+    });
+  });
+</script>
