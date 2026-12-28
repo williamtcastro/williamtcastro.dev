@@ -1,124 +1,148 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import BentoItem from '../components/BentoItem.astro';
 
-import linkedInImage from '../assets/linkedin.png';
-import github from '../assets/github.png';
-import insta from '../assets/insta.png';
-import carthinghax from '../assets/carthinghax.png';
+const email = 'me@williamtcastro.dev';
+const urls = {
+  github: 'https://github.com/williamtcastro',
+  linkedin: 'https://wly.lol/job',
+  instagram: 'https://wly.lol/insta',
+  carthinghax: 'https://wly.lol/carthinghax',
+  email: `mailto:${email}`,
+};
+
+// Shared link attributes: open sites in a new tab and count the click.
+const link = (url: string) => ({
+  href: url,
+  target: url.startsWith('http') ? '_blank' : undefined,
+  rel: url.startsWith('http') ? 'noopener' : undefined,
+  'data-umami-event': 'outbound-link-click',
+  'data-umami-event-url': url,
+});
 ---
 
 <Layout title="Hi I'm William">
+  <Fragment slot="head">
+    <meta name="theme-color" content="#2467b3" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap"
+    />
+  </Fragment>
   <main>
-    <div class="bento">
-      <header>
-        <h1>Hi, I'm <span class="text-gradient">William</span></h1>
-        <p>Web & Mobile React Developer</p>
-      </header>
-      <BentoItem
-        gridArea="github"
-        url="https://github.com/williamtcastro"
-        label="GitHub"
-        icon={github}
-      />
-      <BentoItem
-        gridArea="linkedin"
-        url="https://wly.lol/job"
-        label="LinkedIn"
-        icon={linkedInImage}
-      />
-      <BentoItem
-        gridArea="insta"
-        url="https://wly.lol/insta"
-        label="Instagram"
-        icon={insta}
-      />
-      <BentoItem
-        gridArea="carthinghax"
-        url="https://wly.lol/carthinghax"
-        label="CarThing Hax"
-        icon={carthinghax}
-        rounded
-      />
-      <BentoItem
-        gridArea="email"
-        url="mailto:me@williamtcastro.dev"
-        label="me@williamtcastro.dev"
-        accent
-      />
-    </div>
+    <article>
+      <div class="paper">
+        <h1>Hi, I'm William</h1>
+        <p>I make web and mobile apps with React.</p>
+        <p>
+          My code lives on <a {...link(urls.github)}>GitHub</a>, my work is on <a
+            {...link(urls.linkedin)}>LinkedIn</a
+          > and my photos are on <a {...link(urls.instagram)}>Instagram</a>. I
+          also spend time on <a {...link(urls.carthinghax)}>CarThing Hax</a>.
+        </p>
+        <p>Write back soon,<br /><a {...link(urls.email)}>{email}</a></p>
+      </div>
+      <svg class="stamp" viewBox="0 0 100 120" aria-hidden="true">
+        <rect
+          x="3"
+          y="3"
+          width="94"
+          height="114"
+          fill="#ffc93c"
+          stroke="#fff"
+          stroke-width="6"
+          stroke-dasharray="0 9.4"
+          stroke-linecap="round"></rect>
+        <rect x="11" y="11" width="78" height="98" fill="#f0503c"></rect>
+        <circle cx="64" cy="38" r="14" fill="#ffd75e"></circle>
+        <path d="M11 84Q30 50 50 76T89 66V109H11Z" fill="#1c4f94"></path>
+        <path
+          d="M22 92l7 12 7-12 7 12 7-12"
+          fill="none"
+          stroke="#fff"
+          stroke-width="4"
+          stroke-linejoin="round"
+          stroke-linecap="round"></path>
+        <g fill="none" stroke="#1d2a52" stroke-width="2.5" opacity=".75">
+          <circle cx="0" cy="96" r="30"></circle><circle cx="0" cy="96" r="21"
+          ></circle>
+          <path
+            d="M-86 86q14-9 28 0t28 0M-86 97q14-9 28 0t28 0M-86 108q14-9 28 0t28 0"
+          ></path>
+        </g>
+      </svg>
+    </article>
   </main>
 </Layout>
 
+<style is:global>
+  html {
+    background: #2467b3;
+  }
+</style>
 <style>
   main {
     box-sizing: border-box;
     display: grid;
-    align-content: center;
-    justify-content: center;
-    grid-template-columns: minmax(0, 42rem);
-    min-height: 100%;
-    padding: 1.5rem 1rem;
-    color: white;
-  }
-  .bento {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-areas:
-      'github name name'
-      'linkedin insta carthinghax'
-      'email email email';
-    gap: 0.875rem;
-  }
-  .bento > :global(*) {
-    box-sizing: border-box;
-  }
-  header {
-    grid-area: name;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    gap: 0.625rem;
-    padding: 1.375rem;
-    border-radius: 18px;
-    background: rgba(52, 56, 64, 0.3);
+    place-items: center;
+    min-height: 100svh;
+    padding: 2rem 1rem;
+    overflow: hidden;
     text-align: left;
   }
+  article {
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 50rem;
+    padding: 14px;
+    transform: rotate(-1.4deg);
+    background: repeating-linear-gradient(
+      -45deg,
+      #d8352a 0 18px,
+      #fff 18px 32px,
+      #1c4f94 32px 50px,
+      #fff 50px 64px
+    );
+    box-shadow: 0 14px 26px #0b2b5266;
+  }
+  .paper {
+    padding: clamp(1.25rem, 5vw, 3rem);
+    background: #fff;
+    color: #1d2a52;
+    font:
+      600 clamp(1.45rem, 4.4vw, 2.1rem) / 1.32 Caveat,
+      cursive;
+  }
   h1 {
-    margin: 0;
-    font-size: clamp(2rem, 9vw, 3.5rem);
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: -0.025em;
+    max-width: 72%;
+    margin: 0 0 0.35em;
+    font-size: clamp(2.3rem, 11vw, 5.5rem);
+    line-height: 0.95;
   }
   p {
-    margin: 0;
-    color: #c0c5cf;
-    font-size: 1.0625rem;
+    margin: 0.6em 0 0;
   }
-  .text-gradient {
-    background-image: linear-gradient(
-      45deg,
-      rgb(var(--accent)),
-      rgb(var(--accent-light)) 55%,
-      #eeb193
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+  a {
+    color: inherit;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
   }
-  @media (max-width: 700px) {
-    .bento {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-areas:
-        'name name'
-        'github linkedin'
-        'insta carthinghax'
-        'email email';
-      gap: 0.75rem;
-    }
-    header {
-      min-height: 10rem;
-    }
+  a {
+    white-space: nowrap;
+  }
+  a:hover {
+    background: #ffe06b;
+  }
+  a:focus-visible {
+    outline: 3px solid #d8352a;
+    outline-offset: 3px;
+  }
+  .stamp {
+    position: absolute;
+    top: clamp(1.5rem, 5vw, 2.75rem);
+    right: clamp(1.5rem, 5vw, 2.75rem);
+    width: clamp(4.4rem, 16vw, 8rem);
+    overflow: visible;
   }
 </style>
