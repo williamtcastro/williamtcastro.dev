@@ -46,7 +46,7 @@ src/
 ## Change the links
 
 Edit the `urls` and `stations` lists in `src/pages/index.astro`. The dial splits
-itself evenly between stations; the long tick marks in `ticks` are drawn for six.
+itself evenly between stations.
 
 ## Deploy
 

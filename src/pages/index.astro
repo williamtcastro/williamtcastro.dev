@@ -4,7 +4,6 @@ import Layout from '../layouts/Layout.astro';
 const email = 'me@williamtcastro.dev';
 const urls = {
   github: 'https://github.com/williamtcastro',
-  linkedin: 'https://wly.lol/job',
   instagram: 'https://www.instagram.com/williamtcastro/',
   carthinghax: 'https://discord.gg/YACmDGAMy5',
   email: `mailto:${email}`,
@@ -27,12 +26,6 @@ const stations = [
   },
   { tab: 'GitHub', name: 'GitHub', note: 'Playing: my code', url: urls.github },
   {
-    tab: 'LinkedIn',
-    name: 'LinkedIn',
-    note: 'Playing: my work',
-    url: urls.linkedin,
-  },
-  {
     tab: 'Instagram',
     name: 'Instagram',
     note: 'Playing: my photos',
@@ -46,8 +39,10 @@ const stations = [
   },
   { tab: 'Email', name: 'Write to me', note: email, url: urls.email },
 ];
-const ticks = Array.from({ length: 61 }, (_, i) => ({
-  x: 4 + (i * 992) / 60,
+// Ten ticks per station, with a long one in the middle of each.
+const tickCount = stations.length * 10;
+const ticks = Array.from({ length: tickCount + 1 }, (_, i) => ({
+  x: 4 + (i * 992) / tickCount,
   top: i % 10 === 5 ? 22 : i % 5 === 0 ? 48 : 64,
   station: i % 10 === 5,
 }));
@@ -92,7 +87,7 @@ const ticks = Array.from({ length: 61 }, (_, i) => ({
         type="range"
         min="0"
         max="120"
-        value="10"
+        value={60 / stations.length}
         aria-label="Tune the radio"
       />
     </div>
