@@ -1,124 +1,257 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import BentoItem from '../components/BentoItem.astro';
 
-import linkedInImage from '../assets/linkedin.png';
-import github from '../assets/github.png';
-import insta from '../assets/insta.png';
-import carthinghax from '../assets/carthinghax.png';
+const email = 'me@williamtcastro.dev';
+const urls = {
+  github: 'https://github.com/williamtcastro',
+  linkedin: 'https://wly.lol/job',
+  instagram: 'https://wly.lol/insta',
+  carthinghax: 'https://wly.lol/carthinghax',
+  email: `mailto:${email}`,
+};
+
+// Shared link attributes: open sites in a new tab and count the click.
+const link = (url: string) => ({
+  href: url,
+  target: url.startsWith('http') ? '_blank' : undefined,
+  rel: url.startsWith('http') ? 'noopener' : undefined,
+  'data-umami-event': 'outbound-link-click',
+  'data-umami-event-url': url,
+});
+
+const greeting = 'I build web and mobile apps';
+const links = [
+  { label: 'GitHub', url: urls.github, says: 'That is where the code lives' },
+  {
+    label: 'LinkedIn',
+    url: urls.linkedin,
+    says: 'Very professional. I wore a tie',
+  },
+  { label: 'Instagram', url: urls.instagram, says: 'Ooh, photos!' },
+  {
+    label: 'CarThing Hax',
+    url: urls.carthinghax,
+    says: 'Careful, we take things apart',
+  },
+  { label: 'Email', url: urls.email, says: `Yes! Write to ${email}` },
+];
 ---
 
 <Layout title="Hi I'm William">
+  <Fragment slot="head">
+    <meta name="theme-color" content="#ff9fc6" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap"
+    />
+  </Fragment>
   <main>
-    <div class="bento">
-      <header>
-        <h1>Hi, I'm <span class="text-gradient">William</span></h1>
-        <p>Web & Mobile React Developer</p>
-      </header>
-      <BentoItem
-        gridArea="github"
-        url="https://github.com/williamtcastro"
-        label="GitHub"
-        icon={github}
-      />
-      <BentoItem
-        gridArea="linkedin"
-        url="https://wly.lol/job"
-        label="LinkedIn"
-        icon={linkedInImage}
-      />
-      <BentoItem
-        gridArea="insta"
-        url="https://wly.lol/insta"
-        label="Instagram"
-        icon={insta}
-      />
-      <BentoItem
-        gridArea="carthinghax"
-        url="https://wly.lol/carthinghax"
-        label="CarThing Hax"
-        icon={carthinghax}
-        rounded
-      />
-      <BentoItem
-        gridArea="email"
-        url="mailto:me@williamtcastro.dev"
-        label="me@williamtcastro.dev"
-        accent
-      />
+    <header>
+      <h1>Hi, I'm William</h1>
+      <nav aria-label="Find me">
+        {
+          links.map(({ label, url, says }) => (
+            <a {...link(url)} data-says={says}>
+              {label}
+            </a>
+          ))
+        }
+      </nav>
+    </header>
+    <div class="friend">
+      <p id="speech" data-greeting={greeting}>{greeting}</p>
+      <svg id="blob" viewBox="0 0 520 330" aria-hidden="true">
+        <path d="M50 330C40 150 130 46 262 46S488 150 470 330Z" fill="#5b2bd6"
+        ></path>
+        <path
+          d="M392 88C452 140 480 230 470 330H400C424 240 428 150 392 88Z"
+          fill="#4319ad"></path>
+        <path
+          d="M250 50q-14-34 12-42M272 50q18-26 40-18"
+          stroke="#5b2bd6"
+          stroke-width="10"
+          fill="none"
+          stroke-linecap="round"></path>
+        <g class="eyes">
+          <circle cx="198" cy="160" r="43" fill="#fff"></circle><circle
+            cx="320"
+            cy="160"
+            r="43"
+            fill="#fff"></circle>
+          <g id="pupils">
+            <circle cx="198" cy="160" r="20" fill="#1c0b33"></circle><circle
+              cx="320"
+              cy="160"
+              r="20"
+              fill="#1c0b33"></circle>
+            <circle cx="205" cy="152" r="6" fill="#fff"></circle><circle
+              cx="327"
+              cy="152"
+              r="6"
+              fill="#fff"></circle>
+          </g>
+        </g>
+        <circle cx="138" cy="222" r="20" fill="#ff7fb0"></circle><circle
+          cx="380"
+          cy="222"
+          r="20"
+          fill="#ff7fb0"></circle>
+        <path class="smile" d="M222 226Q259 262 296 226Z"></path>
+        <path class="laugh" d="M222 222Q259 290 296 222Z"></path>
+      </svg>
     </div>
   </main>
 </Layout>
 
+<style is:global>
+  html {
+    background: #ff9fc6;
+  }
+</style>
 <style>
   main {
+    --w: max(26rem, min(62vw, 84svh));
     box-sizing: border-box;
-    display: grid;
-    align-content: center;
-    justify-content: center;
-    grid-template-columns: minmax(0, 42rem);
-    min-height: 100%;
-    padding: 1.5rem 1rem;
-    color: white;
-  }
-  .bento {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-areas:
-      'github name name'
-      'linkedin insta carthinghax'
-      'email email email';
-    gap: 0.875rem;
-  }
-  .bento > :global(*) {
-    box-sizing: border-box;
-  }
-  header {
-    grid-area: name;
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
-    gap: 0.625rem;
-    padding: 1.375rem;
-    border-radius: 18px;
-    background: rgba(52, 56, 64, 0.3);
+    justify-content: space-between;
+    gap: 2.5rem;
+    min-height: 100svh;
+    overflow: hidden;
+    color: #2d1238;
+    font-family: Fredoka, system-ui, sans-serif;
     text-align: left;
+  }
+  header {
+    padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1.25rem, 5vw, 4.5rem) 0;
   }
   h1 {
     margin: 0;
-    font-size: clamp(2rem, 9vw, 3.5rem);
+    font-size: clamp(2.6rem, 11vw, 7rem);
     font-weight: 700;
-    line-height: 1;
-    letter-spacing: -0.025em;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
   }
-  p {
-    margin: 0;
-    color: #c0c5cf;
-    font-size: 1.0625rem;
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin-top: 1rem;
+    font-size: clamp(1.15rem, 3.2vw, 1.6rem);
+    font-weight: 500;
   }
-  .text-gradient {
-    background-image: linear-gradient(
-      45deg,
-      rgb(var(--accent)),
-      rgb(var(--accent-light)) 55%,
-      #eeb193
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+  a {
+    padding: 0.45rem 0;
+    color: inherit;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
   }
-  @media (max-width: 700px) {
-    .bento {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-areas:
-        'name name'
-        'github linkedin'
-        'insta carthinghax'
-        'email email';
-      gap: 0.75rem;
+  a:hover {
+    color: #8b0f52;
+  }
+  a:focus-visible {
+    outline: 3px solid #2d1238;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .friend {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  #speech {
+    position: relative;
+    box-sizing: border-box;
+    max-width: calc(100vw - 2rem);
+    margin: 0 0 0.75rem;
+    padding: 0.7rem 1.25rem;
+    border-radius: 22px;
+    background: #fff;
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    font-weight: 500;
+    line-height: 1.25;
+    text-align: center;
+  }
+  #speech::after {
+    content: '';
+    position: absolute;
+    bottom: -11px;
+    left: calc(50% - 11px);
+    border: 11px solid transparent;
+    border-top-color: #fff;
+    border-bottom: 0;
+  }
+  svg {
+    display: block;
+    flex: none;
+    width: var(--w);
+  }
+  .eyes {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: blink 5s infinite;
+  }
+  .smile,
+  .laugh {
+    fill: #2d0f5e;
+    stroke: #2d0f5e;
+    stroke-width: 9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .laugh,
+  svg:global(.happy) .smile {
+    visibility: hidden;
+  }
+  svg:global(.happy) .laugh {
+    visibility: visible;
+  }
+  @keyframes blink {
+    0%,
+    95%,
+    100% {
+      transform: none;
     }
-    header {
-      min-height: 10rem;
+    97.5% {
+      transform: scaleY(0.08);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .eyes {
+      animation: none;
     }
   }
 </style>
+
+<script>
+  const speech = document.querySelector<HTMLElement>('#speech')!;
+  const blob = document.querySelector<SVGSVGElement>('#blob')!;
+  const pupils = document.querySelector<SVGGElement>('#pupils')!;
+
+  function say(text: string, happy: boolean) {
+    speech.textContent = text;
+    blob.classList.toggle('happy', happy);
+  }
+
+  function look(event: PointerEvent) {
+    const box = blob.getBoundingClientRect();
+    const x = event.clientX - (box.left + box.width / 2);
+    const y = event.clientY - (box.top + box.height * 0.48);
+    const distance = Math.hypot(x, y) || 1;
+    const reach = Math.min(20, distance / 6) / distance;
+    pupils.setAttribute('transform', `translate(${x * reach} ${y * reach})`);
+  }
+
+  addEventListener('pointermove', look);
+  addEventListener('pointerdown', look);
+
+  document.querySelectorAll<HTMLAnchorElement>('a[data-says]').forEach((a) => {
+    const talk = () => say(a.dataset.says!, true);
+    const rest = () => say(speech.dataset.greeting!, false);
+    a.addEventListener('pointerenter', talk);
+    a.addEventListener('focus', talk);
+    a.addEventListener('pointerleave', rest);
+    a.addEventListener('blur', rest);
+  });
+</script>
