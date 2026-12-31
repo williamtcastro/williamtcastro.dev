@@ -1,0 +1,38 @@
+---
+interface Props {
+  /** Real facts only. A fact with no value is left out. */
+  facts: [name: string, value: string | undefined][];
+}
+
+const facts = Astro.props.facts.filter(([, value]) => value);
+---
+
+<dl>
+  {
+    facts.map(([name, value]) => (
+      <div>
+        <dt class="micro">{name}</dt>
+        <dd class="data">{value}</dd>
+      </div>
+    ))
+  }
+</dl>
+
+<style>
+  dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 16px var(--space-tile);
+    margin: 0;
+    padding-top: 12px;
+    border-top: var(--stroke-line) solid var(--ink);
+  }
+  dt {
+    margin-bottom: var(--space-1);
+    color: var(--ink-3);
+  }
+  dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+</style>

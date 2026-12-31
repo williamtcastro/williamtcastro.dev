@@ -1,0 +1,19 @@
+/* Datum page base. Rules: docs/design/design-system.md */
+:root {
+  color-scheme: dark;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 17px / 1.6 var(--font-sans);
+  text-rendering: optimizeLegibility;
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}

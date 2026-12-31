@@ -1,37 +1,36 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import BentoItem from '../components/BentoItem.astro';
-
-import github from '../assets/github.png';
-import insta from '../assets/insta.png';
-import carthinghax from '../assets/carthinghax.png';
+import Ruler from '../components/Ruler.astro';
+import Spec from '../components/Spec.astro';
+import { commit, node } from '../build-facts';
 ---
 
 <Layout title="Hi I'm William">
   <main>
     <div class="bento">
+      <div class="ruler"><Ruler size="672 px" /></div>
       <header>
-        <h1>Hi, I'm <span class="text-gradient">William</span></h1>
+        <h1 class="display">Hi, I'm <span>William</span></h1>
         <p>Web & Mobile React Developer</p>
       </header>
       <BentoItem
         gridArea="github"
         url="https://github.com/williamtcastro"
         label="GitHub"
-        icon={github}
+        detail="github.com/williamtcastro"
       />
       <BentoItem
         gridArea="insta"
         url="https://www.instagram.com/williamtcastro/"
         label="Instagram"
-        icon={insta}
+        detail="instagram.com/williamtcastro"
       />
       <BentoItem
         gridArea="carthinghax"
         url="https://discord.gg/YACmDGAMy5"
         label="CarThing Hax"
-        icon={carthinghax}
-        rounded
+        detail="discord.gg"
       />
       <BentoItem
         gridArea="email"
@@ -39,6 +38,16 @@ import carthinghax from '../assets/carthinghax.png';
         label="me@williamtcastro.dev"
         accent
       />
+      <div class="spec">
+        <Spec
+          facts={[
+            ['Code', 'W-WEB-01'],
+            ['Built with', Astro.generator.replace(' v', ' ')],
+            ['Runtime', node],
+            ['Commit', commit],
+          ]}
+        />
+      </div>
     </div>
   </main>
 </Layout>
@@ -49,57 +58,57 @@ import carthinghax from '../assets/carthinghax.png';
     display: grid;
     align-content: center;
     justify-content: center;
-    grid-template-columns: minmax(0, 42rem);
+    grid-template-columns: minmax(0, 672px);
     min-height: 100%;
-    padding: 1.5rem 1rem;
-    color: white;
+    padding: 24px 16px;
   }
   .bento {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-template-areas:
+      'ruler ruler ruler'
       'name name name'
       'github insta carthinghax'
-      'email email email';
-    gap: 0.875rem;
+      'email email email'
+      'spec spec spec';
+    gap: var(--space-gap);
   }
   .bento > :global(*) {
     box-sizing: border-box;
   }
+  .ruler {
+    grid-area: ruler;
+  }
+  .spec {
+    grid-area: spec;
+  }
   header {
     grid-area: name;
-    min-height: 11rem;
+    min-height: 176px;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    gap: 0.625rem;
-    padding: 1.375rem;
-    border-radius: 18px;
-    background: rgba(52, 56, 64, 0.3);
-    text-align: left;
+    gap: 10px;
+    padding: 22px;
+    border-radius: var(--radius-tile);
+    background: var(--plate);
   }
   h1 {
     margin: 0;
-    font-size: clamp(2rem, 9vw, 3.5rem);
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: -0.025em;
+    font-size: clamp(32px, 9vw, 56px);
+  }
+  h1 span {
+    color: var(--signal);
   }
   p {
     margin: 0;
-    color: #c0c5cf;
-    font-size: 1.0625rem;
+    color: var(--ink-2);
   }
-  .text-gradient {
-    background-image: linear-gradient(
-      45deg,
-      rgb(var(--accent)),
-      rgb(var(--accent-light)) 55%,
-      #eeb193
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+  /* The ruler is only true while the grid is at its full 672px. */
+  @media (max-width: 719px) {
+    .ruler {
+      display: none;
+    }
   }
   @media (max-width: 700px) {
     .bento {
@@ -108,11 +117,12 @@ import carthinghax from '../assets/carthinghax.png';
         'name name'
         'github insta'
         'carthinghax carthinghax'
-        'email email';
-      gap: 0.75rem;
+        'email email'
+        'spec spec';
+      gap: 12px;
     }
     header {
-      min-height: 10rem;
+      min-height: 160px;
     }
   }
 </style>

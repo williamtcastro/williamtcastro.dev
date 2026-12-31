@@ -1,18 +1,36 @@
 ---
+import '../styles/tokens.css';
+import '../styles/base.css';
+import sansBold from '../assets/fonts/IBMPlexSans-Bold.woff2?url';
+
 interface Props {
   title: string;
 }
 
 const { title } = Astro.props;
+const description = 'Web & Mobile React Developer';
+const page = new URL(Astro.url.pathname, Astro.site);
+const card = new URL('/social-card.png', Astro.site);
 ---
 
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="description" content="Web & Mobile React Developer" />
+    <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width" />
-    <!-- <link rel="icon" type="image/svg+xml" href="/favicon.svg" /> -->
+    <meta name="theme-color" content="#13151a" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href={sansBold} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={page} />
+    <meta property="og:image" content={card} />
+    <meta property="og:image:alt" content="williamtcastro, Web & Mobile React Developer" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <script defer src="https://umami.sillyapps.dev/script.js" data-website-id="45509827-7f11-4ca9-9ae2-87122cdf8e23"></script>
@@ -21,35 +39,3 @@ const { title } = Astro.props;
     <slot />
   </body>
 </html>
-<style is:global>
-  :root {
-    --accent: 206, 94, 47;
-    --accent-light: 213, 125, 83;
-    --accent-dark: 49, 10, 101;
-    --accent-gradient: linear-gradient(
-      45deg,
-      rgb(var(--accent)),
-      rgb(var(--accent-light)) 20%,
-      white 70%
-    );
-    margin: 0;
-    text-align: center;
-    padding: 0;
-  }
-  html {
-    font-family: system-ui, sans-serif;
-    background: #13151a;
-    background-size: 224px;
-  }
-  html,
-  body {
-    padding: 0;
-    margin: 0;
-    width: 100%;
-    height: 100vh;
-  }
-  code {
-    font-family: Menlo, Monaco, Lucida Console, Liberation Mono,
-      DejaVu Sans Mono, Bitstream Vera Sans Mono, Courier New, monospace;
-  }
-</style>

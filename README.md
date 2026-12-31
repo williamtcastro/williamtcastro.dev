@@ -8,6 +8,7 @@ My personal site: a small dark bento grid with my links and email.
 
 - [Astro](https://astro.build) 4, static output
 - Plain CSS, no UI framework
+- IBM Plex Sans and Mono, self-hosted
 - [Umami](https://umami.is) for analytics
 
 ## Run it locally
@@ -31,37 +32,56 @@ The dev server prints its address, by default <http://localhost:4321>.
 
 ```
 src/
-├── assets/                  Tile icons
+├── assets/fonts/            IBM Plex, self-hosted
+├── build-facts.ts           Commit and Node version of the build
 ├── components/
-│   └── BentoItem.astro      One link tile
+│   ├── BentoItem.astro      One link tile
+│   ├── Ruler.astro          The dimension line
+│   └── Spec.astro           The line of build facts
 ├── layouts/
-│   ├── Layout.astro         HTML shell, colours, analytics
+│   ├── Layout.astro         HTML shell, icons, analytics
 │   └── Legal.astro          Layout for the legal pages
-└── pages/
-    ├── index.astro          Home page
-    ├── privacy.astro
-    └── terms.astro
+├── pages/
+│   ├── index.astro          Home page
+│   ├── privacy.astro
+│   └── terms.astro
+└── styles/
+    ├── tokens.css           Colours, type, spacing
+    └── base.css             Page defaults
+docs/
+├── brand/BRAND.md           Name, voice, mark, colour
+└── design/design-system.md  Rules for pages and labels
+```
+
+## Design
+
+The site uses **Datum**, my design language. Start with
+[docs/brand/BRAND.md](docs/brand/BRAND.md), then
+[docs/design/design-system.md](docs/design/design-system.md).
+
+```bash
+node docs/brand/contrast.mjs   # check colours and tokens
+node docs/brand/export.mjs     # redraw the icons and social card
 ```
 
 ## Add or change a tile
 
-1. Put the icon in `src/assets/`.
-2. Add a `<BentoItem>` in `src/pages/index.astro`:
+1. Add a `<BentoItem>` in `src/pages/index.astro`:
 
    ```astro
    <BentoItem
      gridArea="blog"
      url="https://example.com"
      label="Blog"
-     icon={blogIcon}
+     detail="example.com"
    />
    ```
 
-3. Add the same `gridArea` name to both `grid-template-areas` blocks in that
+2. Add the same `gridArea` name to both `grid-template-areas` blocks in that
    file: one for desktop, one for phones.
 
-Props: `rounded` rounds the icon's corners, and `accent` makes the tile solid
-orange.
+`detail` is the real address, shown small at the top. `accent` makes the tile
+solid orange; use it once.
 
 ## Deploy
 

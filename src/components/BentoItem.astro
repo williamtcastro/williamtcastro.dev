@@ -1,18 +1,16 @@
 ---
-import type { ImageMetadata } from 'astro';
-import { Image } from 'astro:assets';
-
 interface Props {
   gridArea: string;
   url: string;
   label: string;
-  icon?: ImageMetadata;
-  rounded?: boolean;
+  detail?: string;
   accent?: boolean;
 }
 
-const { gridArea, url, label, icon, rounded, accent } = Astro.props;
+const { gridArea, url, label, detail, accent } = Astro.props;
 const external = url.startsWith('http');
+// Lets a long address wrap after its slashes instead of mid-word.
+const parts = detail?.split(/(?<=\/)/);
 ---
 
 <a
@@ -25,19 +23,8 @@ const external = url.startsWith('http');
   data-umami-event="outbound-link-click"
   data-umami-event-url={url}
 >
-  {
-    icon && (
-      <Image
-        class:list={['logo', { rounded }]}
-        src={icon}
-        alt=""
-        width={44}
-        densities={[1, 2, 3]}
-        loading="eager"
-      />
-    )
-  }
-  <span class="label">
+  {parts && <span class="detail micro">{parts.map((part) => <>{part}<wbr /></>)}</span>}
+  <span class="name label">
     {label}
     <svg viewBox="0 0 20 20" aria-hidden="true">
       <path d="M5 15 15 5M7 5h8v8"></path>
@@ -47,45 +34,36 @@ const external = url.startsWith('http');
 
 <style>
   .tile {
-    position: relative;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     min-width: 0;
-    min-height: 11rem;
-    padding: 1.25rem;
-    border-radius: 18px;
-    background: rgba(52, 56, 64, 0.3);
-    color: white;
-    text-align: left;
+    min-height: 176px;
+    padding: var(--space-tile);
+    border-radius: var(--radius-tile);
+    background: var(--plate);
+    color: var(--ink);
     text-decoration: none;
     transition:
       background 200ms ease-out,
       transform 200ms ease-out;
   }
   .tile:hover {
-    background: rgba(82, 88, 101, 0.45);
+    background: var(--plate-hover);
   }
   .tile:active {
     transform: scale(0.98);
   }
-  .tile:focus-visible {
-    outline: 3px solid rgb(var(--accent-light));
-    outline-offset: 3px;
+  .detail {
+    color: var(--ink-3);
+    overflow-wrap: anywhere;
   }
-  .logo {
-    width: 44px;
-    height: 44px;
-    object-fit: contain;
-  }
-  .rounded {
-    border-radius: 10px;
-  }
-  .label {
+  .name {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 0.4rem;
+    gap: var(--space-2);
+    margin-top: auto;
     overflow-wrap: anywhere;
   }
   svg {
@@ -93,7 +71,7 @@ const external = url.startsWith('http');
     width: 20px;
     height: 20px;
     fill: none;
-    stroke: #9ba1ae;
+    stroke: var(--ink-3);
     stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
@@ -104,31 +82,29 @@ const external = url.startsWith('http');
   }
   .accent {
     min-height: 0;
-    background: rgb(var(--accent));
-    color: #13151a;
-    font-weight: 600;
+    background: var(--signal);
+    color: var(--on-signal);
   }
   .accent:hover {
-    background: rgb(var(--accent-light));
+    background: var(--signal-hover);
   }
   .accent svg {
     stroke: currentColor;
   }
   @media (max-width: 700px) {
     .tile:not(.accent) {
-      min-height: 8rem;
-      padding: 1rem;
-    }
-    .tile:not(.accent) svg {
-      position: absolute;
-      top: 1rem;
-      right: 1rem;
+      min-height: 128px;
+      padding: 16px;
     }
   }
   @media (prefers-reduced-motion: reduce) {
     .tile,
     svg {
       transition: none;
+    }
+    .tile:active,
+    .tile:hover svg {
+      transform: none;
     }
   }
 </style>

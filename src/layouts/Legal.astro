@@ -11,10 +11,10 @@ const { title, updated } = Astro.props;
 
 <Layout title={title}>
   <main>
-    <h1>{title}</h1>
-    <p class="updated">Last updated: {updated}</p>
+    <h1 class="title">{title}</h1>
+    <p class="updated micro">Last updated: {updated}</p>
     <slot />
-    <nav>
+    <nav class="label">
       <a href="/">Home</a>
       <a href="/privacy/">Privacy</a>
       <a href="/terms/">Terms</a>
@@ -25,26 +25,25 @@ const { title, updated } = Astro.props;
 <style>
   main {
     box-sizing: border-box;
-    max-width: 40rem;
+    max-width: 680px;
     margin: 0 auto;
-    padding: 3rem 1.25rem;
-    color: white;
-    text-align: left;
-    line-height: 1.6;
+    padding: var(--space-6) var(--space-tile);
   }
   h1 {
-    font-size: 2rem;
-    line-height: 1.2;
+    margin: 0 0 var(--space-2);
+    overflow-wrap: break-word;
   }
   .updated {
-    color: #a3a8b4;
+    margin: 0 0 var(--space-5);
+    color: var(--ink-3);
   }
   nav {
     display: flex;
-    gap: 1.25rem;
-    margin-top: 2.5rem;
+    gap: var(--space-tile);
+    margin-top: var(--space-6);
   }
-  a {
-    color: rgb(var(--accent-light));
+  main :global(a) {
+    color: var(--signal-text);
+    text-underline-offset: 3px;
   }
 </style>
